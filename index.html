@@ -22,6 +22,7 @@
         .loc { color: #28a745; font-weight: bold; font-size: 0.9em; margin-bottom: 15px; display: block; }
         p { color: #666; margin-bottom: 20px; text-align: center; }
 
+        /* AJUSTE PARA AS FOTOS NÃO FICAREM COM ZOOM/CORTADAS */
         .moldura { 
             width: 100%; 
             max-width: 650px; 
@@ -30,8 +31,18 @@
             border-radius: 12px; 
             margin: 0 auto; 
             box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            background-color: #fff; /* Fundo branco caso a foto seja estreita */
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .moldura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        .moldura img { 
+            max-width: 100%; 
+            max-height: 100%; 
+            object-fit: contain; /* Isso faz a foto aparecer INTEIRA sem corte */
+            display: block; 
+        }
 
         .quiz-card { background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 35px; border: 2px dashed #28a745; text-align: center; }
         .btn-quiz { background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin: 8px; cursor: pointer; border-radius: 8px; font-weight: bold; width: 100%; max-width: 350px; transition: 0.3s; display: block; margin-left: auto; margin-right: auto; }
@@ -56,7 +67,6 @@
 
 <div class="container">
     
-    <!-- BIOGRAFIA -->
     <div class="card" id="biografia">
         <h2>Biografia</h2>
         <span class="loc">📍 Filósofo e Político</span>
@@ -64,7 +74,6 @@
         <div class="moldura"><img src="francis1.jpg" alt="Francis Bacon"></div>
     </div>
 
-    <!-- MÉTODO -->
     <div class="card" id="metodo">
         <h2>Método Indutivo</h2>
         <span class="loc">📍 Observação e Experimento</span>
@@ -72,7 +81,6 @@
         <div class="moldura"><img src="francis2.jpg" alt="Ciência Moderna"></div>
     </div>
 
-    <!-- ÍDOLOS -->
     <div class="card" id="idolos">
         <h2>Teoria dos Ídolos</h2>
         <span class="loc">📍 Erros da Mente</span>
@@ -80,7 +88,6 @@
         <div class="moldura"><img src="francis3.jpg" alt="Observação"></div>
     </div>
 
-    <!-- OBRAS -->
     <div class="card" id="obras">
         <h2>Novum Organum</h2>
         <span class="loc">📍 Lógica Científica</span>
@@ -88,7 +95,6 @@
         <div class="moldura"><img src="francis4.jpg" alt="Livro Novum Organum"></div>
     </div>
 
-    <!-- QUIZ -->
     <div class="quiz-card" id="quiz">
         <h2>Quiz Rápido</h2>
         <p>Qual frase famosa de Bacon resume seu pensamento sobre a ciência?</p>
@@ -100,6 +106,10 @@
     </div>
 
 </div>
+
+<footer>
+    <p>Site atualizado por <strong>Luan</strong> para Atividade Escolar &copy; 2024</p>
+</footer>
 
 <script>
 function verificar(elemento, correta) {
