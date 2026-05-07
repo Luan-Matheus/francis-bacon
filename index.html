@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francis Bacon: O Pai do Empirismo</title>
+    <style>
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.5; max-width: 850px; margin: 0 auto; background-color: #f0f2f5; color: #333; }
+        
+        header { background: #fff; padding: 30px; text-align: center; border-bottom: 2px solid #ddd; }
+        header h1 { margin: 0; font-size: 2em; letter-spacing: 1px; }
+
+        nav { background: #fff; padding: 15px 0; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav a { color: #007bff; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: 0.85em; text-transform: uppercase; }
+        nav a:hover { color: #0056b3; }
+
+        .container { padding: 25px; }
+        .card { background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 35px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+        
+        h2 { font-size: 1.7em; margin-bottom: 10px; color: #222; border-bottom: 3px solid #28a745; display: inline-block; padding-bottom: 5px; }
+        .loc { color: #28a745; font-weight: bold; font-size: 0.9em; margin-bottom: 15px; display: block; }
+        p { color: #666; margin-bottom: 20px; text-align: center; }
+
+        .moldura { 
+            width: 100%; 
+            max-width: 650px; 
+            height: 380px; 
+            overflow: hidden; 
+            border-radius: 12px; 
+            margin: 0 auto; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+        }
+        .moldura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .quiz-card { background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 35px; border: 2px dashed #28a745; text-align: center; }
+        .btn-quiz { background: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin: 8px; cursor: pointer; border-radius: 8px; font-weight: bold; width: 100%; max-width: 350px; transition: 0.3s; display: block; margin-left: auto; margin-right: auto; }
+        .btn-quiz:hover { background: #e9ecef; }
+        .certa { background: #28a745 !important; color: white !important; border-color: #28a745; }
+        .errada { background: #dc3545 !important; color: white !important; border-color: #dc3545; }
+        
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<header><h1>FRANCIS BACON</h1></header>
+
+<nav>
+    <a href="#biografia">Biografia</a>
+    <a href="#metodo">Método</a>
+    <a href="#idolos">Ídolos</a>
+    <a href="#obras">Obras</a>
+    <a href="#quiz">Desafio</a>
+</nav>
+
+<div class="container">
+    
+    <!-- BIOGRAFIA -->
+    <div class="card" id="biografia">
+        <h2>Biografia</h2>
+        <span class="loc">📍 Filósofo e Político</span>
+        <p>Bacon foi um pensador inglês essencial para a Revolução Científica. Defendeu que a verdade vem da experiência e da prática.</p>
+        <div class="moldura"><img src="francis1.jpg" alt="Francis Bacon"></div>
+    </div>
+
+    <!-- MÉTODO -->
+    <div class="card" id="metodo">
+        <h2>Método Indutivo</h2>
+        <span class="loc">📍 Observação e Experimento</span>
+        <p>Criou o método que foca em observar a natureza para criar leis gerais, rejeitando ideias sem provas concretas.</p>
+        <div class="moldura"><img src="francis2.jpg" alt="Ciência Moderna"></div>
+    </div>
+
+    <!-- ÍDOLOS -->
+    <div class="card" id="idolos">
+        <h2>Teoria dos Ídolos</h2>
+        <span class="loc">📍 Erros da Mente</span>
+        <p>Identificou quatro "ídolos" (preconceitos) que enganam o intelecto humano e bloqueiam o verdadeiro conhecimento.</p>
+        <div class="moldura"><img src="francis3.jpg" alt="Observação"></div>
+    </div>
+
+    <!-- OBRAS -->
+    <div class="card" id="obras">
+        <h2>Novum Organum</h2>
+        <span class="loc">📍 Lógica Científica</span>
+        <p>Sua obra principal que propõe uma nova forma de fazer ciência baseada no rigor experimental.</p>
+        <div class="moldura"><img src="francis4.jpg" alt="Livro Novum Organum"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-card" id="quiz">
+        <h2>Quiz Rápido</h2>
+        <p>Qual frase famosa de Bacon resume seu pensamento sobre a ciência?</p>
+        <button class="btn-quiz" onclick="verificar(this, false)">"Penso, logo existo"</button>
+        <button class="btn-quiz" onclick="verificar(this, true)">"Saber é poder"</button>
+        <button class="btn-quiz" onclick="verificar(this, false)">"Só sei que nada sei"</button>
+        <button class="btn-quiz" onclick="verificar(this, false)">"Deus é brasileiro"</button>
+        <p id="resultado" style="margin-top: 15px; font-weight: bold;"></p>
+    </div>
+
+</div>
+
+<script>
+function verificar(elemento, correta) {
+    const botoes = document.querySelectorAll('.btn-quiz');
+    const texto = document.getElementById('resultado');
+    botoes.forEach(b => b.classList.remove('certa', 'errada'));
+
+    if(correta) {
+        elemento.classList.add('certa');
+        texto.innerText = "Correto! Você domina o assunto.";
+        texto.style.color = "#28a745";
+    } else {
+        elemento.classList.add('errada');
+        texto.innerText = "Quase lá! Tente outra vez.";
+        texto.style.color = "#dc3545";
+    }
+}
+</script>
+
+</body>
+</html>
