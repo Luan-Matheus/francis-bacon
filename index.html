@@ -22,16 +22,16 @@
         .loc { color: #28a745; font-weight: bold; font-size: 0.9em; margin-bottom: 15px; display: block; }
         p { color: #666; margin-bottom: 20px; text-align: center; }
 
-        /* AJUSTE PARA AS FOTOS NÃO FICAREM COM ZOOM/CORTADAS */
+        /* AJUSTE PARA A FOTO APARECER INTEIRA SEM CORTAR O ROSTO */
         .moldura { 
             width: 100%; 
             max-width: 650px; 
-            height: 380px; 
+            height: 450px; 
             overflow: hidden; 
             border-radius: 12px; 
             margin: 0 auto; 
             box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
-            background-color: #fff; /* Fundo branco caso a foto seja estreita */
+            background-color: #ffffff; /* Fundo branco para não ficar buraco preto */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -40,7 +40,7 @@
         .moldura img { 
             max-width: 100%; 
             max-height: 100%; 
-            object-fit: contain; /* Isso faz a foto aparecer INTEIRA sem corte */
+            object-fit: contain; /* Isso garante que a foto inteira apareça */
             display: block; 
         }
 
@@ -67,6 +67,7 @@
 
 <div class="container">
     
+    <!-- BIOGRAFIA -->
     <div class="card" id="biografia">
         <h2>Biografia</h2>
         <span class="loc">📍 Filósofo e Político</span>
@@ -74,6 +75,7 @@
         <div class="moldura"><img src="francis1.jpg" alt="Francis Bacon"></div>
     </div>
 
+    <!-- MÉTODO -->
     <div class="card" id="metodo">
         <h2>Método Indutivo</h2>
         <span class="loc">📍 Observação e Experimento</span>
@@ -81,6 +83,7 @@
         <div class="moldura"><img src="francis2.jpg" alt="Ciência Moderna"></div>
     </div>
 
+    <!-- ÍDOLOS -->
     <div class="card" id="idolos">
         <h2>Teoria dos Ídolos</h2>
         <span class="loc">📍 Erros da Mente</span>
@@ -88,6 +91,7 @@
         <div class="moldura"><img src="francis3.jpg" alt="Observação"></div>
     </div>
 
+    <!-- OBRAS -->
     <div class="card" id="obras">
         <h2>Novum Organum</h2>
         <span class="loc">📍 Lógica Científica</span>
@@ -95,6 +99,7 @@
         <div class="moldura"><img src="francis4.jpg" alt="Livro Novum Organum"></div>
     </div>
 
+    <!-- QUIZ -->
     <div class="quiz-card" id="quiz">
         <h2>Quiz Rápido</h2>
         <p>Qual frase famosa de Bacon resume seu pensamento sobre a ciência?</p>
